@@ -1,0 +1,124 @@
+{
+  "dataset_path": "C:\\Users\\mypc\\Desktop\\flexaura main\\physical+therapy+exercises+dataset",
+  "subjects": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+  ],
+  "exercises": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8"
+  ],
+  "sensor_units": [
+    "u1",
+    "u2",
+    "u3",
+    "u4",
+    "u5"
+  ],
+  "execution_types": [
+    1,
+    2,
+    3
+  ],
+  "file_counts": {
+    "template_session_files": 200,
+    "test_files": 200,
+    "template_times_files": 40,
+    "total_txt_files": 440
+  },
+  "columns_verified": [
+    [
+      "time index",
+      "acc_x",
+      "acc_y",
+      "acc_z",
+      "gyr_x",
+      "gyr_y",
+      "gyr_z",
+      "mag_x",
+      "mag_y",
+      "mag_z"
+    ]
+  ],
+  "missing_values_count": 0,
+  "total_time_series_rows": 1378015,
+  "sample_rate_hz": 25.0,
+  "recording_durations_samples": {
+    "min": 854,
+    "max": 6067,
+    "mean": 3445.0375
+  },
+  "sensor_channel_stats": {
+    "acc_x": {
+      "min": -12.471891,
+      "max": 3.859313,
+      "mean": -4.392126307228915,
+      "std": 5.213627633373816
+    },
+    "acc_y": {
+      "min": -12.771047,
+      "max": 14.591976,
+      "mean": -0.7101450038597505,
+      "std": 6.137166487786179
+    },
+    "acc_z": {
+      "min": -9.650032,
+      "max": 6.867565,
+      "mean": -2.308387146490152,
+      "std": 2.4728580014420882
+    },
+    "gyr_x": {
+      "min": -1.785927,
+      "max": 1.821236,
+      "mean": -0.006158973811413317,
+      "std": 0.10911387430364805
+    },
+    "gyr_y": {
+      "min": -1.929527,
+      "max": 1.860491,
+      "mean": 0.003161819277108434,
+      "std": 0.0376295598844108
+    },
+    "gyr_z": {
+      "min": -0.819055,
+      "max": 0.701141,
+      "mean": -0.0042620203448524635,
+      "std": 0.03305678589423337
+    },
+    "mag_x": {
+      "min": -0.515795,
+      "max": 0.764582,
+      "mean": 0.1339498456821297,
+      "std": 0.5193403776591013
+    },
+    "mag_y": {
+      "min": -0.943516,
+      "max": 1.014939,
+      "mean": 0.10553784330134913,
+      "std": 0.6288180902962686
+    },
+    "mag_z": {
+      "min": -0.370551,
+      "max": 0.790454,
+      "mean": 0.13778638323353293,
+      "std": 0.2145556821448365
+    }
+  },
+  "template_times_summary": {
+    "total_templates_annotated": 120,
+    "execution_type_labels": {
+      "1": "Correct execution",
+      "2": "Fast execution",
+      "3": "Low-amplitude execution"
+    }
+  }
+}

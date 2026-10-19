@@ -1,0 +1,158 @@
+{
+  "model_file": "C:\\Users\\mypc\\Desktop\\flexaura main\\ml\\models\\logistic_regression_exercise.joblib",
+  "model_type": "logistic_regression",
+  "task": "exercise",
+  "held_out_subjects": [
+    "s5"
+  ],
+  "total_test_windows": 1950,
+  "overall_accuracy": 0.7928205128205128,
+  "balanced_accuracy": 0.7930898569430627,
+  "macro_precision": 0.7814059337572661,
+  "macro_recall": 0.7930898569430627,
+  "macro_f1": 0.781312565731251,
+  "weighted_f1": 0.7800450532848076,
+  "per_class_metrics": {
+    "e1": {
+      "precision": 0.5636856368563685,
+      "recall": 0.8221343873517787,
+      "f1_score": 0.6688102893890675,
+      "support": 253
+    },
+    "e2": {
+      "precision": 0.44534412955465585,
+      "recall": 0.4330708661417323,
+      "f1_score": 0.43912175648702595,
+      "support": 254
+    },
+    "e3": {
+      "precision": 0.9496124031007752,
+      "recall": 1.0,
+      "f1_score": 0.974155069582505,
+      "support": 245
+    },
+    "e4": {
+      "precision": 0.9957446808510638,
+      "recall": 0.975,
+      "f1_score": 0.9852631578947368,
+      "support": 240
+    },
+    "e5": {
+      "precision": 0.974025974025974,
+      "recall": 0.9533898305084746,
+      "f1_score": 0.9635974304068522,
+      "support": 236
+    },
+    "e6": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 248
+    },
+    "e7": {
+      "precision": 0.3228346456692913,
+      "recall": 0.17372881355932204,
+      "f1_score": 0.22589531680440772,
+      "support": 236
+    },
+    "e8": {
+      "precision": 1.0,
+      "recall": 0.9873949579831933,
+      "f1_score": 0.9936575052854123,
+      "support": 238
+    }
+  },
+  "confusion_matrix": [
+    [
+      208,
+      40,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0
+    ],
+    [
+      63,
+      110,
+      0,
+      0,
+      0,
+      0,
+      81,
+      0
+    ],
+    [
+      0,
+      0,
+      245,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      234,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      10,
+      1,
+      225,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      248,
+      0,
+      0
+    ],
+    [
+      98,
+      97,
+      0,
+      0,
+      0,
+      0,
+      41,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      235
+    ]
+  ],
+  "classes": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8"
+  ],
+  "avg_latency_ms_per_window": 0.0003197254278720953
+}

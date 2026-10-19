@@ -1,0 +1,37 @@
+{
+  "model_type": "random_forest",
+  "task": "execution_type",
+  "model_file": "C:\\Users\\mypc\\Desktop\\flexaura main\\ml\\models\\random_forest_execution_type.joblib",
+  "train_samples": 466,
+  "test_samples": 84,
+  "num_features": 88,
+  "test_accuracy": 0.4642857142857143,
+  "test_macro_f1": 0.41313111287338095,
+  "train_time_seconds": 4.112418174743652,
+  "cv_summary": {
+    "mean_cv_accuracy": 0.46741881215526243,
+    "mean_cv_macro_f1": 0.37317123092352456,
+    "fold_scores": {
+      "s1": {
+        "accuracy": 0.4589041095890411,
+        "macro_f1": 0.3273809523809524,
+        "samples": 146
+      },
+      "s4": {
+        "accuracy": 0.47863247863247865,
+        "macro_f1": 0.3587937214188604,
+        "samples": 117
+      },
+      "s3": {
+        "accuracy": 0.4864864864864865,
+        "macro_f1": 0.44067543111829016,
+        "samples": 111
+      },
+      "s2": {
+        "accuracy": 0.44565217391304346,
+        "macro_f1": 0.3658348187759953,
+        "samples": 92
+      }
+    }
+  }
+}

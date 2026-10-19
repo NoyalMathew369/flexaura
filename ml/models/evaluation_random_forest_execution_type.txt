@@ -1,0 +1,15 @@
+EVALUATION REPORT FOR random_forest_execution_type.joblib
+
+Accuracy: 46.43%
+Macro F1: 41.31%
+
+CONFUSION MATRIX:
+-------------------------------------------------------
+True \ Pred  | correct |   fast | low_amplitude | Total
+-------------------------------------------------------
+correct      |     27 |     10 |      1 |    38
+fast         |      8 |      6 |      1 |    15
+low_amplitude |     24 |      1 |      6 |    31
+-------------------------------------------------------
+Total Pred   |     59 |     17 |      8 |    84
+-------------------------------------------------------

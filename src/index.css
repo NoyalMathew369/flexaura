@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #070c18;
+    --bg-card: #0c1527;
+    --bg-elevated: #101d35;
+    --border-subtle: #172540;
+    --border-hover: #1f3052;
+    --brand-teal: #0d9488;
+    --brand-teal-hover: #0f766e;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #8899ac;
+  }
+
+  body {
+    background-color: #070c18;
+    color: #f8fafc;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Clear and accessible keyboard focus state */
+  *:focus-visible {
+    outline: 2px solid #0d9488;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle, functional scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070c18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #172540;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #283c66;
+}
+
+/* Tabular numbers for clinical metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

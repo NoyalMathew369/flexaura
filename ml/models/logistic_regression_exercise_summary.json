@@ -1,0 +1,37 @@
+{
+  "model_type": "logistic_regression",
+  "task": "exercise",
+  "model_file": "C:\\Users\\mypc\\Desktop\\flexaura main\\ml\\models\\logistic_regression_exercise.joblib",
+  "train_samples": 8959,
+  "test_samples": 1950,
+  "num_features": 88,
+  "test_accuracy": 0.7928205128205128,
+  "test_macro_f1": 0.781312565731251,
+  "train_time_seconds": 0.46108126640319824,
+  "cv_summary": {
+    "mean_cv_accuracy": 0.6972094066479985,
+    "mean_cv_macro_f1": 0.6214727665712085,
+    "fold_scores": {
+      "s1": {
+        "accuracy": 0.7333602258975394,
+        "macro_f1": 0.6516144250133068,
+        "samples": 2479
+      },
+      "s3": {
+        "accuracy": 0.7553047404063206,
+        "macro_f1": 0.7056515733317719,
+        "samples": 2215
+      },
+      "s4": {
+        "accuracy": 0.7482678983833718,
+        "macro_f1": 0.6758117317348623,
+        "samples": 2165
+      },
+      "s2": {
+        "accuracy": 0.5519047619047619,
+        "macro_f1": 0.45281333620489317,
+        "samples": 2100
+      }
+    }
+  }
+}

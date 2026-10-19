@@ -1,0 +1,16 @@
+# Git ignore rules for Flexaura ML Pipeline
+
+# Processed intermediate data caches
+data/processed/
+data/processed_quality/
+*.npy
+
+# Trained binary model weights and artifacts
+models/*.joblib
+!models/.gitkeep
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/

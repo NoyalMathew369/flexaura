@@ -1,0 +1,29 @@
+# Node & Build artifacts
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Raw large dataset archives and folders
+*.zip
+physical+therapy+exercises+dataset/
+s1/
+s2/
+s3/
+s4/
+s5/
+Description.pdf
+
+# ML processed datasets and heavy models
+ml/data/processed/
+ml/data/processed_quality/
+ml/models/*.joblib
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE & OS
+.DS_Store
+Thumbs.db
