@@ -26,6 +26,11 @@ export function usePoseEstimation({ exerciseId }: UsePoseEstimationProps) {
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [cameraLoading, setCameraLoading] = useState(false);
   const [cameraError, setCameraError] = useState<CameraError | null>(null);
+  const [facingMode, setFacingMode] = useState<'user' | 'environment'>('user');
+  const [videoDimensions, setVideoDimensions] = useState<{ width: number; height: number }>({
+    width: 1280,
+    height: 720,
+  });
 
   const [modelLoading, setModelLoading] = useState(false);
   const [modelError, setModelError] = useState<string | null>(null);
@@ -70,6 +75,7 @@ export function usePoseEstimation({ exerciseId }: UsePoseEstimationProps) {
     setLandmarks(null);
     setActiveJointResult(null);
     setFps(0);
+    lastVideoTimeRef.current = -1;
     smoothedAngleRef.current = undefined;
     voiceCoachingEngine.cancel();
     voiceCoachingEngine.setSessionActive(false);
@@ -82,7 +88,8 @@ export function usePoseEstimation({ exerciseId }: UsePoseEstimationProps) {
   }, []);
 
   // Request camera and initialize model
-  const startCamera = useCallback(async () => {
+  const startCamera = useCallback(async (overrideFacingMode?: 'user' | 'environment') => {
+    const targetFacingMode = overrideFacingMode ?? facingMode;
     setCameraLoading(true);
     setCameraError(null);
     setModelError(null);
@@ -90,6 +97,7 @@ export function usePoseEstimation({ exerciseId }: UsePoseEstimationProps) {
     try {
       // 1. Acquire Webcam Stream on demand
       const { stream } = await cameraService.startCamera({
+        facingMode: targetFacingMode,
         onDisconnect: () => {
           stopCamera();
           setCameraError({
@@ -100,8 +108,15 @@ export function usePoseEstimation({ exerciseId }: UsePoseEstimationProps) {
       });
 
       if (videoRef.current) {
+        lastVideoTimeRef.current = -1;
         videoRef.current.srcObject = stream;
         await videoRef.current.play();
+        if (videoRef.current.videoWidth > 0 && videoRef.current.videoHeight > 0) {
+          setVideoDimensions({
+            width: videoRef.current.videoWidth,
+            height: videoRef.current.videoHeight,
+          });
+        }
       }
       setIsCameraActive(true);
 
@@ -121,7 +136,41 @@ export function usePoseEstimation({ exerciseId }: UsePoseEstimationProps) {
       setCameraLoading(false);
       setModelLoading(false);
     }
-  }, [stopCamera]);
+  }, [facingMode, stopCamera]);
+
+  // Switch between front ('user') and rear ('environment') cameras
+  const switchCamera = useCallback(async () => {
+    const nextFacingMode: 'user' | 'environment' =
+      facingMode === 'user' ? 'environment' : 'user';
+    setFacingMode(nextFacingMode);
+    if (isCameraActive) {
+      await startCamera(nextFacingMode);
+    }
+    return nextFacingMode;
+  }, [facingMode, isCameraActive, startCamera]);
+
+  // Keep videoDimensions synced with stream metadata / orientation changes
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const syncDimensions = () => {
+      if (video.videoWidth > 0 && video.videoHeight > 0) {
+        setVideoDimensions((prev) =>
+          prev.width === video.videoWidth && prev.height === video.videoHeight
+            ? prev
+            : { width: video.videoWidth, height: video.videoHeight }
+        );
+      }
+    };
+
+    video.addEventListener('loadedmetadata', syncDimensions);
+    video.addEventListener('resize', syncDimensions);
+    return () => {
+      video.removeEventListener('loadedmetadata', syncDimensions);
+      video.removeEventListener('resize', syncDimensions);
+    };
+  }, [isCameraActive]);
 
   // Sync active exercise analyzer when exerciseId changes
   useEffect(() => {
@@ -291,6 +340,8 @@ export function usePoseEstimation({ exerciseId }: UsePoseEstimationProps) {
     isCameraActive,
     cameraLoading,
     cameraError,
+    facingMode,
+    videoDimensions,
     modelLoading,
     modelError,
     sessionStatus,
@@ -302,8 +353,9 @@ export function usePoseEstimation({ exerciseId }: UsePoseEstimationProps) {
     updateConfig,
     guidance,
     fps,
-    startCamera,
+    startCamera: () => startCamera(),
     stopCamera,
+    switchCamera,
     startSession,
     pauseSession,
     resumeSession,

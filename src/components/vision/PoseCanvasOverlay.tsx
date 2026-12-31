@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   NormalizedLandmark,
   POSE_CONNECTIONS,
@@ -21,6 +21,38 @@ export const PoseCanvasOverlay: React.FC<PoseCanvasOverlayProps> = ({
   isMirrored = true,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [containerSize, setContainerSize] = useState<{ width: number; height: number }>({
+    width: 0,
+    height: 0,
+  });
+
+  // Track rendered container dimensions so skeleton coordinates match object-cover video without distortion
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const updateSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setContainerSize((prev) =>
+          prev.width === Math.round(rect.width) && prev.height === Math.round(rect.height)
+            ? prev
+            : { width: Math.round(rect.width), height: Math.round(rect.height) }
+        );
+      }
+    };
+
+    updateSize();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(updateSize);
+      observer.observe(canvas);
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -28,20 +60,33 @@ export const PoseCanvasOverlay: React.FC<PoseCanvasOverlayProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Handle high-DPI
+    const displayWidth = containerSize.width || videoWidth || 1280;
+    const displayHeight = containerSize.height || videoHeight || 720;
+
+    // Handle high-DPI at the container's native pixel density
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = videoWidth * dpr;
-    canvas.height = videoHeight * dpr;
-    ctx.scale(dpr, dpr);
+    canvas.width = displayWidth * dpr;
+    canvas.height = displayHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Clear previous frame
-    ctx.clearRect(0, 0, videoWidth, videoHeight);
+    ctx.clearRect(0, 0, displayWidth, displayHeight);
 
     if (!landmarks || landmarks.length < 33) return;
 
+    // Project normalized [0..1] video coordinates using the same object-cover scaling as <video>
+    const srcWidth = videoWidth > 0 ? videoWidth : displayWidth;
+    const srcHeight = videoHeight > 0 ? videoHeight : displayHeight;
+    const coverScale = Math.max(displayWidth / srcWidth, displayHeight / srcHeight);
+    const renderedWidth = srcWidth * coverScale;
+    const renderedHeight = srcHeight * coverScale;
+    const offsetX = (displayWidth - renderedWidth) / 2;
+    const offsetY = (displayHeight - renderedHeight) / 2;
+
     // Transform helper for mirrored vs normal display
-    const transformX = (x: number) => (isMirrored ? (1 - x) * videoWidth : x * videoWidth);
-    const transformY = (y: number) => y * videoHeight;
+    const transformX = (x: number) =>
+      offsetX + (isMirrored ? (1 - x) * renderedWidth : x * renderedWidth);
+    const transformY = (y: number) => offsetY + y * renderedHeight;
 
     // 1. Draw Skeleton Bones
     POSE_CONNECTIONS.forEach(({ start, end }) => {
@@ -140,7 +185,7 @@ export const PoseCanvasOverlay: React.FC<PoseCanvasOverlayProps> = ({
       ctx.lineWidth = 1.5;
       ctx.stroke();
     });
-  }, [landmarks, activeJointResult, videoWidth, videoHeight, isMirrored]);
+  }, [landmarks, activeJointResult, videoWidth, videoHeight, isMirrored, containerSize]);
 
   return (
     <canvas

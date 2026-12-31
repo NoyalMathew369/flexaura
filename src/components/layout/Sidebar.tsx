@@ -21,6 +21,7 @@ export interface SidebarProps {
   onCloseMobile: () => void;
   isCollapsed: boolean;
   onToggleCollapse: () => void;
+  overlayOnly?: boolean;
 }
 
 const NAV_ITEMS: NavigationItem[] = [
@@ -78,6 +79,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
   isCollapsed,
   onToggleCollapse,
+  overlayOnly = false,
 }) => {
   const renderIcon = (name: string, isActive: boolean) => {
     const iconClass = `w-4 h-4 shrink-0 transition-colors ${
@@ -98,10 +100,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      {/* Mobile Backdrop */}
+      {/* Mobile / Overlay Backdrop */}
       {isOpenMobile && (
         <div
-          className="fixed inset-0 z-40 bg-navy-950/80 backdrop-blur-xs lg:hidden"
+          className={`fixed inset-0 z-40 bg-navy-950/80 backdrop-blur-xs ${
+            overlayOnly ? '' : 'lg:hidden'
+          }`}
           onClick={onCloseMobile}
           aria-hidden="true"
         />
@@ -109,13 +113,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-40 bg-navy-950 border-r border-navy-800 flex flex-col transition-all duration-200 ease-in-out ${
-          // Mobile transform
-          isOpenMobile ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        className={`fixed top-0 bottom-0 left-0 z-50 bg-navy-950 border-r border-navy-800 flex flex-col transition-all duration-200 ease-in-out ${
+          // Mobile / overlay transform
+          isOpenMobile
+            ? 'translate-x-0'
+            : overlayOnly
+            ? '-translate-x-full'
+            : '-translate-x-full lg:translate-x-0'
         } ${
-          // Desktop width
-          isCollapsed ? 'lg:w-16' : 'lg:w-60'
-        } w-64`}
+          // Desktop width (full drawer width in overlayOnly mode)
+          overlayOnly ? 'w-64' : isCollapsed ? 'lg:w-16 w-64' : 'lg:w-60 w-64'
+        }`}
         aria-label="Sidebar Navigation"
       >
         {/* Brand Header */}
@@ -134,10 +142,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
           </div>
 
-          {/* Mobile close button */}
+          {/* Mobile / overlay close button */}
           <button
             onClick={onCloseMobile}
-            className="p-1 rounded text-slate-400 hover:text-white hover:bg-navy-850 lg:hidden"
+            className={`p-1 rounded text-slate-400 hover:text-white hover:bg-navy-850 ${
+              overlayOnly ? '' : 'lg:hidden'
+            }`}
             aria-label="Close navigation"
           >
             <X className="w-4 h-4" />
@@ -197,29 +207,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
           })}
         </nav>
 
-        {/* Collapse toggle (Desktop only) */}
-        <div className="p-2.5 border-t border-navy-800 hidden lg:flex items-center justify-between">
-          {!isCollapsed && (
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-400 px-1 truncate">
-              <ShieldCheck className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-              <span className="truncate">Client Engine Active</span>
-            </div>
-          )}
-          <button
-            onClick={onToggleCollapse}
-            className={`p-1.5 rounded text-slate-400 hover:text-white hover:bg-navy-850 border border-navy-800 transition-colors ${
-              isCollapsed ? 'mx-auto' : ''
-            }`}
-            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          >
-            {isCollapsed ? (
-              <ChevronRight className="w-3.5 h-3.5" />
-            ) : (
-              <ChevronLeft className="w-3.5 h-3.5" />
+        {/* Collapse toggle (Desktop standard mode only) */}
+        {!overlayOnly && (
+          <div className="p-2.5 border-t border-navy-800 hidden lg:flex items-center justify-between">
+            {!isCollapsed && (
+              <div className="flex items-center gap-1.5 text-[11px] text-slate-400 px-1 truncate">
+                <ShieldCheck className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                <span className="truncate">Client Engine Active</span>
+              </div>
             )}
-          </button>
-        </div>
+            <button
+              onClick={onToggleCollapse}
+              className={`p-1.5 rounded text-slate-400 hover:text-white hover:bg-navy-850 border border-navy-800 transition-colors ${
+                isCollapsed ? 'mx-auto' : ''
+              }`}
+              title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            >
+              {isCollapsed ? (
+                <ChevronRight className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronLeft className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        )}
       </aside>
     </>
   );

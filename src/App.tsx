@@ -27,6 +27,7 @@ export const App: React.FC = () => {
 
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(getInitialRoute);
   const [selectedExerciseId, setSelectedExerciseId] = useState<string | undefined>(undefined);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -76,6 +77,7 @@ export const App: React.FC = () => {
           <LiveMonitoringPage
             initialExerciseId={selectedExerciseId}
             onNavigate={handleNavigate}
+            onOpenMenu={() => setIsSidebarOpen(true)}
           />
         );
       case 'history':
@@ -92,7 +94,12 @@ export const App: React.FC = () => {
   };
 
   return (
-    <AppShell currentRoute={currentRoute} onRouteChange={handleNavigate}>
+    <AppShell
+      currentRoute={currentRoute}
+      onRouteChange={handleNavigate}
+      isSidebarOpen={isSidebarOpen}
+      onSidebarOpenChange={setIsSidebarOpen}
+    >
       {renderActivePage()}
     </AppShell>
   );

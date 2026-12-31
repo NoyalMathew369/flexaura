@@ -3,6 +3,7 @@ node_modules/
 dist/
 dist-ssr/
 *.local
+.vercel
 
 # Raw large dataset archives and folders
 *.zip
@@ -27,3 +28,4 @@ __pycache__/
 # IDE & OS
 .DS_Store
 Thumbs.db
+.env*

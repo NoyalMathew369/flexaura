@@ -55,3 +55,17 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Safe-area padding helpers for edge-to-edge mobile status/navigation bars */
+.safe-pt {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-px {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}

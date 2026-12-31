@@ -161,7 +161,7 @@ export const ExerciseTutorialPanel: React.FC<ExerciseTutorialPanelProps> = ({
     >
       <div className="space-y-4">
         {/* 3D Humanoid Viewport / Fallback */}
-        <div className="relative rounded-lg overflow-hidden border border-navy-800 bg-navy-950 aspect-[4/3] sm:aspect-[16/10] max-h-[380px]">
+        <div className="relative w-full rounded-lg overflow-hidden border border-navy-800 bg-navy-950 h-[240px] sm:h-[280px] lg:h-[300px]">
           {definition.isAnimationSupported ? (
             <HumanoidCanvas
               definition={definition}
